@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Design tokens
+   Colours come from the Hire Bay logo: deep navy + gold.
+   Use them as: bg-navy-900, text-gold-700, border-navy-200, etc.
+------------------------------------------------------------------- */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --color-navy-50: #f4f7fc;
+  --color-navy-100: #e4ebf6;
+  --color-navy-200: #c7d5ea;
+  --color-navy-300: #9db4d8;
+  --color-navy-400: #6b8bc0;
+  --color-navy-500: #3f64a3;
+  --color-navy-600: #264b87;
+  --color-navy-700: #1b3a6d;
+  --color-navy-800: #132c56;
+  --color-navy-900: #0d2145;
+  --color-navy-950: #081532;
+
+  --color-gold-100: #f9f0d9;
+  --color-gold-200: #f1dfae;
+  --color-gold-400: #d8b258;
+  --color-gold-500: #c49a3c;
+  --color-gold-600: #a87f26;
+  --color-gold-700: #876320;
+
+  --animate-marquee: marquee 45s linear infinite;
+  --animate-marquee-reverse: marquee-reverse 45s linear infinite;
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  @keyframes marquee-reverse {
+    0% { transform: translateX(-50%); }
+    100% { transform: translateX(0); }
+  }
+}
+
+/* ------------------------------------------------------------------
+   Base styles
+------------------------------------------------------------------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #334155;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Keeps section titles clear of the floating header when scrolling to them */
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  /* Visible keyboard focus everywhere */
+  :focus-visible {
+    outline: 2px solid #264b87;
+    outline-offset: 2px;
+  }
+}
+
+/* Pause the logo marquee when the user hovers over it */
+.hover-pause:hover {
+  animation-play-state: paused;
+}
+
+/* Respect "reduce motion": stop the marquee and show logos as a static grid */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: auto;
+  }
+
+  .marquee-dup {
+    display: none;
+  }
+}
